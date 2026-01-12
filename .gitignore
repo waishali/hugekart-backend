@@ -1,0 +1,11 @@
+node_modules
+.env
+
+git rm -r --cached node_modules
+git add .
+git commit -m "Removed node_modules"
+git push
+
+node_modules
+.env
+
