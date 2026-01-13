@@ -1,7 +1,14 @@
 const express = require("express");
+const mongoose = require("mongoose");
+
 const app = express();
 
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI;
+
+mongoose.connect(MONGO_URI)
+  .then(() => console.log("MongoDB Connected"))
+  .catch((err) => console.log("Mongo Error:", err));
 
 app.get("/", (req, res) => {
   res.send("Hugekart Backend Running...");
@@ -10,4 +17,3 @@ app.get("/", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-
